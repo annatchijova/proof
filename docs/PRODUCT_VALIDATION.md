@@ -117,7 +117,7 @@ deterministic adjudication
 verifiable result
 ```
 
-Expansion is justified only where the same verification problem exists. The hackathon implementation is not presented as evidence that every adjacent use case has market demand.
+Expansion is justified only where the same verification problem exists. The project-sprint implementation is not presented as evidence that every adjacent use case has market demand.
 
 ---
 

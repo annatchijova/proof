@@ -534,7 +534,7 @@ properties:
 The PROOF protocol, Soroban contract, and public deployment are frozen
 as of this commit. No changes to the contract interface, the commitment
 hash computation, the evidence bundle schema, the verdict semantics, or
-the public API surface will be made before the hackathon deadline. Bug
+the public API surface will be made before the project-sprint deadline. Bug
 fixes, tests, UI/demo polish, documentation, and product validation are
 allowed; new product capabilities are not.
 
