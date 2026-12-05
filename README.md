@@ -13,7 +13,7 @@
 **Please select 1080p quality when watching the video for the best
 viewing experience.**
 
-Live app: [proof-api-1028999311218.us-central1.run.app](https://proof-api-1028999311218.us-central1.run.app/)
+Live app: [proof-api-1048644120951.us-central1.run.app](https://proof-api-1048644120951.us-central1.run.app/)
 
 ## The problem
 
@@ -180,7 +180,7 @@ from the deployed Soroban contract.
 The API is deployed on Google Cloud Run:
 
 ```
-https://proof-api-1028999311218.us-central1.run.app
+https://proof-api-1048644120951.us-central1.run.app
 ```
 
 Public read-only operations (no credentials required):

@@ -473,7 +473,7 @@ python -m proof.mcp_server
 The API is deployed on Google Cloud Run:
 
 ```
-https://proof-api-1028999311218.us-central1.run.app
+https://proof-api-1048644120951.us-central1.run.app
 ```
 
 ### Read-only operations (public)

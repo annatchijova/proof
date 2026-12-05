@@ -16,7 +16,7 @@ transaction.
 
 The official public example is:
 
-- deployment: `https://proof-api-1028999311218.us-central1.run.app`
+- deployment: `https://proof-api-1048644120951.us-central1.run.app`
 - payment transaction:
   `0ef76485729ca2704ea73ff3fc65f7d156c286bacc52bd8d36d19deace4de669`
 - payment ledger: `4821215`

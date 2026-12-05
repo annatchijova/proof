@@ -8,7 +8,7 @@ writing to the chain. The frozen scope is defined in
 ## Before the room
 
 1. Open the deployed UI:
-   `https://proof-api-1028999311218.us-central1.run.app`.
+   `https://proof-api-1048644120951.us-central1.run.app`.
 2. Confirm the page loads and click the verified Testnet example once.
 3. Do not type or display seed phrases, private keys, or credentials.
 

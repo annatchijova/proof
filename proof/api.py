@@ -93,7 +93,7 @@ def health() -> dict[str, str]:
 # link preview points at a dead host and a 404 image. Keep it configurable, and
 # keep the current deployment as the fallback so an unset variable changes
 # nothing.
-DEFAULT_PUBLIC_URL = "https://proof-api-1028999311218.us-central1.run.app"
+DEFAULT_PUBLIC_URL = "https://proof-api-1048644120951.us-central1.run.app"
 PUBLIC_URL_PLACEHOLDER = "__PROOF_PUBLIC_URL__"
 
 

@@ -291,7 +291,7 @@ class TestPublicUrl:
             resp = client.get("/")
         assert self._attr(resp.text, self.OG_URL) == "https://proof.example.org/"
         assert self._attr(resp.text, self.OG_IMAGE) == "https://proof.example.org/brand/logo.png"
-        assert "proof-api-1028999311218" not in resp.text
+        assert api.DEFAULT_PUBLIC_URL not in resp.text
 
     def test_trailing_slash_does_not_produce_a_double_slash(self):
         with mock.patch.dict(os.environ, {"PROOF_PUBLIC_URL": "https://proof.example.org/"}):
@@ -315,4 +315,4 @@ class TestPublicUrl:
     def test_template_still_carries_the_sentinel_not_a_baked_host(self):
         """The constant is a template: the host must not be hardcoded in it."""
         assert api.PUBLIC_URL_PLACEHOLDER in api._INDEX_HTML
-        assert "proof-api-1028999311218" not in api._INDEX_HTML
+        assert api.DEFAULT_PUBLIC_URL not in api._INDEX_HTML
