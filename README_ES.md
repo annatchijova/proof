@@ -13,7 +13,7 @@
 **Please select 1080p quality when watching the video for the best
 viewing experience.**
 
-App en vivo: [proof-api-1048644120951.us-central1.run.app](https://proof-api-1048644120951.us-central1.run.app/)
+App en vivo: [proof-api-zxmd2hmaaa-uc.a.run.app](https://proof-api-zxmd2hmaaa-uc.a.run.app/)
 
 ## El problema
 
@@ -181,7 +181,7 @@ fueron recuperados del contrato Soroban desplegado.
 La API está desplegada en Google Cloud Run:
 
 ```
-https://proof-api-1048644120951.us-central1.run.app
+https://proof-api-zxmd2hmaaa-uc.a.run.app
 ```
 
 Operaciones públicas read-only (sin credenciales):
