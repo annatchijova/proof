@@ -16,6 +16,7 @@ core. The API never modifies verdicts, seals, or evidence.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -86,6 +87,30 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+# A Cloud Run URL embeds the project number, so it changes whenever the service
+# moves to another project or account. The Open Graph tags below are the part
+# that breaks silently when it does: the page itself keeps working while every
+# link preview points at a dead host and a 404 image. Keep it configurable, and
+# keep the current deployment as the fallback so an unset variable changes
+# nothing.
+DEFAULT_PUBLIC_URL = "https://proof-api-1028999311218.us-central1.run.app"
+PUBLIC_URL_PLACEHOLDER = "__PROOF_PUBLIC_URL__"
+
+
+def _get_public_url() -> str:
+    """Public base URL for absolute links, without a trailing slash.
+
+    An empty or blank value is treated as unset: Open Graph requires absolute
+    URLs, so emitting a relative one would reintroduce the silent breakage this
+    indirection exists to prevent.
+    """
+    configured = os.environ.get("PROOF_PUBLIC_URL", "").strip()
+    return (configured or DEFAULT_PUBLIC_URL).rstrip("/")
+
+
+# Served through index(), which substitutes PUBLIC_URL_PLACEHOLDER. A sentinel
+# is used rather than str.format() because the document contains CSS and JS
+# braces that format() would try to interpret.
 _INDEX_HTML = """<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -96,8 +121,8 @@ _INDEX_HTML = """<!DOCTYPE html>
 <meta property="og:title" content="PROOF — Payment Evidence, Not Screenshots">
 <meta property="og:description" content="Deterministic Stellar payment verification with sealed evidence bundles.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://proof-api-1028999311218.us-central1.run.app/">
-<meta property="og:image" content="https://proof-api-1028999311218.us-central1.run.app/brand/logo.png">
+<meta property="og:url" content="__PROOF_PUBLIC_URL__/">
+<meta property="og:image" content="__PROOF_PUBLIC_URL__/brand/logo.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="/brand/logo.png">
 <title>PROOF — Payment Evidence, Not Screenshots</title>
@@ -651,7 +676,7 @@ applyTheme();
 @app.get("/", response_class=HTMLResponse)
 def index() -> str:
     """User-facing verification UI."""
-    return _INDEX_HTML
+    return _INDEX_HTML.replace(PUBLIC_URL_PLACEHOLDER, _get_public_url())
 
 
 @app.get("/brand/logo.png", include_in_schema=False)

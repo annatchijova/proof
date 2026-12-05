@@ -19,6 +19,10 @@ COPY visual/ ./visual/
 RUN pip install --no-cache-dir .
 
 # Runtime configuration via environment variables.
+# PROOF_PUBLIC_URL   — public base URL used in the page's Open Graph tags.
+#                      Set it whenever the service moves project or account:
+#                      the default Cloud Run hostname embeds the project
+#                      number, so link previews otherwise point at the old one.
 # PROOF_CONTRACT_ID  — Soroban contract ID on Testnet
 # PROOF_STELLAR_NETWORK — "testnet" (default)
 # PROOF_STELLAR_SOURCE — stellar CLI identity name (default "alice")

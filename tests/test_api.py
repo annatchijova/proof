@@ -3,9 +3,13 @@ test_api.py — Tests for the L6 HTTP API.
 
 Each test states the invariant it defends and what mutation it would catch.
 """
+import os
+from unittest import mock
+
 import pytest
 from fastapi.testclient import TestClient
 
+from proof import api
 from proof.api import app
 
 client = TestClient(app)
@@ -258,3 +262,57 @@ class TestAdversarialPath:
             pytest.skip("Testnet not reachable")
         bundle = resp.json()
         assert bundle["verdict"] == "INSUFFICIENT_EVIDENCE"
+
+
+class TestPublicUrl:
+    """The Cloud Run hostname embeds the project number, so it changes on any
+    move between projects or accounts. These pin that the absolute links are
+    configurable and that the sentinel never reaches a response.
+    """
+
+    OG_URL = 'property="og:url" content="'
+    OG_IMAGE = 'property="og:image" content="'
+
+    @staticmethod
+    def _attr(text: str, marker: str) -> str:
+        start = text.index(marker) + len(marker)
+        return text[start:text.index('"', start)]
+
+    def test_defaults_to_the_current_deployment(self):
+        """Invariant: an unset variable changes nothing."""
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("PROOF_PUBLIC_URL", None)
+            resp = client.get("/")
+        assert self._attr(resp.text, self.OG_URL) == api.DEFAULT_PUBLIC_URL + "/"
+        assert self._attr(resp.text, self.OG_IMAGE) == api.DEFAULT_PUBLIC_URL + "/brand/logo.png"
+
+    def test_environment_overrides_both_absolute_links(self):
+        with mock.patch.dict(os.environ, {"PROOF_PUBLIC_URL": "https://proof.example.org"}):
+            resp = client.get("/")
+        assert self._attr(resp.text, self.OG_URL) == "https://proof.example.org/"
+        assert self._attr(resp.text, self.OG_IMAGE) == "https://proof.example.org/brand/logo.png"
+        assert "proof-api-1028999311218" not in resp.text
+
+    def test_trailing_slash_does_not_produce_a_double_slash(self):
+        with mock.patch.dict(os.environ, {"PROOF_PUBLIC_URL": "https://proof.example.org/"}):
+            resp = client.get("/")
+        assert self._attr(resp.text, self.OG_IMAGE) == "https://proof.example.org/brand/logo.png"
+
+    def test_sentinel_never_reaches_a_response(self):
+        for value in ("https://proof.example.org", "", "   "):
+            with mock.patch.dict(os.environ, {"PROOF_PUBLIC_URL": value}):
+                resp = client.get("/")
+            assert api.PUBLIC_URL_PLACEHOLDER not in resp.text, value
+
+    def test_blank_value_falls_back_instead_of_emitting_a_relative_url(self):
+        """Open Graph requires absolute URLs; a blank variable must not produce
+        content="/" and call it configured."""
+        for value in ("", "   "):
+            with mock.patch.dict(os.environ, {"PROOF_PUBLIC_URL": value}):
+                resp = client.get("/")
+            assert self._attr(resp.text, self.OG_URL) == api.DEFAULT_PUBLIC_URL + "/", repr(value)
+
+    def test_template_still_carries_the_sentinel_not_a_baked_host(self):
+        """The constant is a template: the host must not be hardcoded in it."""
+        assert api.PUBLIC_URL_PLACEHOLDER in api._INDEX_HTML
+        assert "proof-api-1028999311218" not in api._INDEX_HTML
